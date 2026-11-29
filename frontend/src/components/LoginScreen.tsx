@@ -255,7 +255,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
           </FueraDeAlcance>
 
           <p className="mt-auto pt-6 text-center text-[11px] leading-4 [@media(max-height:780px)]:hidden @3xl:mt-6 @3xl:block @3xl:pt-0" style={{ color: t.muted }}>
-            Acceso de demostración por rol. El inicio de sesión con credenciales (CU-07, ADR-06) no está implementado en la Fase 3.
+            Acceso de demostración por rol. El inicio de sesión con credenciales (CU-07, ADR-06) no está implementado en la Fase 4.
           </p>
         </section>
       </main>

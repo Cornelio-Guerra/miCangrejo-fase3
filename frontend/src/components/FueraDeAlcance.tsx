@@ -4,7 +4,7 @@ import { ALCANCE, estaImplementado, etiquetaAlcance, type ClaveAlcance } from '@
 import { mono, t } from '@/design/tokens'
 
 /**
- * Atenúa una pantalla o sección que no forma parte del alcance de la Fase 3.
+ * Atenúa una pantalla o sección que no forma parte del alcance de la Fase 4.
  * Si la sección está implementada, devuelve a sus hijos tal cual, sin envoltorio.
  * La etiqueta queda fuera del subárbol inerte para que los lectores de pantalla la anuncien.
  */

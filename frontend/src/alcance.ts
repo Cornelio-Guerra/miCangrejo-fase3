@@ -21,16 +21,16 @@ export const ALCANCE = {
 export type ClaveAlcance = keyof typeof ALCANCE
 
 const TEXTO_ESTADO: Record<Alcance, string> = {
-  implementado: 'Implementado en la Fase 3',
-  'fuera-de-alcance': 'Fuera del alcance de la Fase 3',
-  'no-implementado': 'No implementado en la Fase 3',
+  implementado: 'Implementado en la Fase 4',
+  'fuera-de-alcance': 'Fuera del alcance de la Fase 4',
+  'no-implementado': 'No implementado en la Fase 4',
 }
 
 export function estaImplementado(clave: ClaveAlcance): boolean {
   return ALCANCE[clave].estado === 'implementado'
 }
 
-/** Etiqueta legible, por ejemplo «CU-06 · Fuera del alcance de la Fase 3». */
+/** Etiqueta legible, por ejemplo «CU-07 · No implementado en la Fase 4». */
 export function etiquetaAlcance(clave: ClaveAlcance): string {
   const { cu, estado } = ALCANCE[clave]
   return cu === '—' ? TEXTO_ESTADO[estado] : `${cu} · ${TEXTO_ESTADO[estado]}`
