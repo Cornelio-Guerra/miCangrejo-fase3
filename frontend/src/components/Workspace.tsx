@@ -6,7 +6,7 @@ import { estaImplementado, etiquetaAlcance, type ClaveAlcance } from '@/alcance'
 import type { AppSession, UserRole } from '@/components/LoginScreen'
 import { AdminDashboard, AdminReports, AdminSummary } from '@/components/AdminReports'
 import { DatabasePage } from '@/components/DatabasePage'
-import { BannerAlcance, FueraDeAlcance } from '@/components/FueraDeAlcance'
+import { FueraDeAlcance } from '@/components/FueraDeAlcance'
 import { MyReports } from '@/components/MyReports'
 import { ReportForm } from '@/components/ReportForm'
 import { RestaurantMap } from '@/components/RestaurantMap'
@@ -182,7 +182,6 @@ export function Workspace({ session, onLogout }: WorkspaceProps) {
       </aside>
 
       <div className="lg:pl-72">
-        <BannerAlcance />
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b px-4 sm:px-7" style={{ background: 'rgba(245,240,230,0.92)', borderColor: t.rule, backdropFilter: 'blur(8px)' }}>
           <div className="flex min-w-0 items-center gap-3">
             <button aria-label="Abrir menú" className="rounded-lg p-2 transition hover:bg-black/5 lg:hidden" onClick={() => setSidebarOpen(true)} type="button">
@@ -248,7 +247,6 @@ export function Workspace({ session, onLogout }: WorkspaceProps) {
 function VisitorWorkspace({ onLogout }: { onLogout: () => void }) {
   return (
     <div className="flex min-h-svh flex-col" style={{ background: t.paper, color: t.ink, fontFamily: sans }}>
-      <BannerAlcance />
       <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b px-4 sm:px-7" style={{ background: 'rgba(245,240,230,0.92)', borderColor: t.rule, backdropFilter: 'blur(8px)' }}>
         <div className="flex items-center gap-3">
           <img alt="Logo de la Junta de Desarrollo Local de El Cangrejo" className="size-9 rounded-full object-cover" src="/logo-micangrejo.jpg" />

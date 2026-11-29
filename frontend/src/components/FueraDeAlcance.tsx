@@ -34,12 +34,3 @@ export function FueraDeAlcance({ clave, children, className = '' }: { clave: Cla
     </div>
   )
 }
-
-/** Franja de alcance de la entrega, una sola vez por pantalla principal. */
-export function BannerAlcance() {
-  return (
-    <div className="border-b px-4 py-2 text-[12px] leading-5 sm:px-7" role="note" style={{ background: t.paper2, borderColor: t.rule, color: t.ink }}>
-      <strong>Fase 4 — Validación.</strong> Esta entrega implementa de extremo a extremo CU-01 Registrar reporte, CU-02 Consultar expediente por folio, CU-03 Validar y enviar expediente, CU-04 Registrar seguimiento de entidad (con CU-05 Derivar) y CU-06 Tablero de cumplimiento. CU-07 Iniciar sesión queda sin implementar y las funciones heredadas del II Reto Emprende permanecen atenuadas.
-    </div>
-  )
-}
