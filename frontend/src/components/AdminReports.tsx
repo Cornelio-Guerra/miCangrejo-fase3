@@ -385,6 +385,8 @@ function ReportDetail({ report, categories, entities, isWorking, isExporting, on
         <CaseStamp status={report.status} />
       </div>
 
+      {report.photo_url && <EvidencePhoto folio={report.folio} key={report.photo_url} url={report.photo_url} />}
+
       <div className="mt-5 grid gap-4 border-y py-4 sm:grid-cols-2" style={{ borderColor: t.rule }}>
         <Info label="Categoría" value={report.classification.category ?? "Pendiente"} />
         <Info label="Urgencia" value={report.classification.urgency ?? "Pendiente"} />
@@ -412,6 +414,26 @@ function ReportDetail({ report, categories, entities, isWorking, isExporting, on
         <ClassificationEditor categories={categories} isWorking={isWorking} onSave={(patch) => onApply(() => patchAdminReport(report.id, patch))} report={report} />
       </details>
     </Ficha>
+  )
+}
+
+/** Foto que envió el vecino. Solo se monta cuando el expediente trae evidencia. */
+function EvidencePhoto({ folio, url }: { folio: string; url: string }) {
+  const [failed, setFailed] = useState(false)
+
+  return (
+    <figure className="mt-5">
+      <Marginalia className="block">Evidencia fotográfica</Marginalia>
+      {failed ? (
+        <p className="mt-1.5 text-[13px] leading-5" style={{ color: t.muted }}>
+          La imagen no pudo cargarse. <a className="font-semibold underline" href={url} rel="noreferrer" style={{ color: t.forest }} target="_blank">Abrirla en otra pestaña</a>
+        </p>
+      ) : (
+        <a className="mt-2 block overflow-hidden rounded-lg border" href={url} rel="noreferrer" style={{ borderColor: t.rule, background: t.paper2 }} target="_blank" title="Abrir la imagen completa">
+          <img alt={`Evidencia fotográfica del expediente ${folio}`} className="max-h-72 w-full object-contain" loading="lazy" onError={() => setFailed(true)} src={url} />
+        </a>
+      )}
+    </figure>
   )
 }
 
